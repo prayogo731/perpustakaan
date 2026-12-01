@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIBRIX — Library Archive System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <section id="login" class="login hidden">
+    <div class="login-card">
+      <h1>LIBRIX</h1>
+      <div class="chips"><button type="button" class="chip active" data-auth="login">Masuk</button><button type="button" class="chip" data-auth="register">Daftar anggota</button></div>
+      <form id="loginForm" class="stack">
+        <label>Email<input class="input" name="email" type="email" required autocomplete="username"></label>
+        <label>Kata sandi<input class="input" name="password" type="password" required autocomplete="current-password"></label>
+        <button class="btn primary" type="submit">Masuk</button>
+      </form>
+      <form id="registerForm" class="stack hidden" novalidate>
+        <label>NPM (7 digit angka)<input class="input" name="npm" inputmode="numeric" maxlength="7" pattern="[0-9]{7}" required autocomplete="off"></label>
+        <label>Nama lengkap<input class="input" name="full_name" required autocomplete="name"></label>
+        <label>Email<input class="input" name="email" type="email" required autocomplete="email"></label>
+        <label>Kata sandi (min. 8 karakter)<input class="input" name="password" type="password" required autocomplete="new-password"></label>
+        <label>Ulangi kata sandi<input class="input" name="confirm" type="password" required autocomplete="new-password"></label>
+        <button class="btn primary" type="submit">Buat akun</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="shell" class="shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><i data-lucide="library-big"></i><span class="label">LIBRIX</span></div>
+      <nav id="nav"></nav>
+      <button class="nav-item" id="collapseBtn" title="Ciutkan sidebar"><i data-lucide="panel-left-close"></i><span class="label">Ciutkan</span></button>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn" aria-label="Menu"><i data-lucide="menu"></i></button>
+        <div class="crumbs" id="crumbs"></div>
+        <form class="search" id="globalSearch"><i data-lucide="search"></i><input id="globalQ" placeholder="Cari buku…" aria-label="Cari buku"></form>
+        <span class="date" id="today"></span>
+        <button class="icon-btn" id="themeBtn" aria-label="Ganti tema"><i data-lucide="moon"></i></button>
+        <div class="profile"><span class="avatar" id="avatar">AD</span><span id="adminEmail" class="hide-sm"></span></div>
+        <button class="icon-btn" id="logoutBtn" aria-label="Keluar" title="Keluar"><i data-lucide="log-out"></i></button>
+      </header>
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts"></div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
